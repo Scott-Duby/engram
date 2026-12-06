@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "engram",
-      "source": "./adapters/claude-code",
+      "source": "./",
       "description": "Loads an Obsidian vault as the agent's memory at session start"
     }
   ]
