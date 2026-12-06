@@ -23,7 +23,7 @@ enum Command {
     },
     /// Print the vault in use
     Vault,
-    /// Install the Engram plugin into Claude Code
+    /// Install the Engram plugin and core rules into Claude Code
     Install,
     Boot {
         part: BootPart,
@@ -66,10 +66,16 @@ fn init(path: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Install the claude engram plugin
+/// Install the claude engram plugin and core rules
 fn install_claude_code() -> Result<()> {
+    // The core needs the vault path, so check it before changing anything
+    let Some(dir) = vault::find_vault()? else {
+        bail!("no vault set up yet; run `brain init <PATH>` first");
+    };
     install::claude_code()?;
     println!("Installed the Engram plugin in Claude Code");
+    install::core_rules(&dir)?;
+    println!("Added the Engram core rules to Claude Code's user CLAUDE.md");
 
     if !install::on_path("brain", std::env::var_os("PATH").as_deref()) {
         let dir = std::env::current_exe()?

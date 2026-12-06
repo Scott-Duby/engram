@@ -1,7 +1,7 @@
 //! Builds AGENTS.md, the one-file rules for agent tools without subagents
 use std::fmt::Write;
 
-static CORE: &str = include_str!("../../../brain/core.md");
+pub static CORE: &str = include_str!("../../../brain/core.md");
 
 macro_rules! agent {
     ($name: literal) => {
