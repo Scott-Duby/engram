@@ -4,9 +4,6 @@ use std::path::{Path, PathBuf};
 // Bytes available on boot; Claude hooks cap out around 10,000
 const BUDGET: usize = 9000;
 
-// The operating rules, compiled in; printed in two halves to fit the hook cap
-static RULES: &str = include_str!("../../../brain/AGENTS.md");
-
 ///One section of the boot context, printed by brain boot <part>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Part {
@@ -44,26 +41,6 @@ pub fn build_part(part: Part, vault: &Path) -> String {
     }
 
     out
-}
-
-/// Half `n` (1 or 2) of the operating rules, with the vault path filled in when known
-pub fn build_rules(n: usize, vault: Option<&Path>) -> String {
-    let (first, second) = RULES.split_at(rules_split(RULES));
-    let body = if n == 1 { first } else { second };
-    let body = match vault {
-        Some(dir) => body.replace("{{VAULT_PATH}}", &dir.display().to_string()),
-        None => body.to_string(),
-    };
-    format!("Engram rules (part {n} of 2)\n\n{body}")
-}
-
-// Byte offset of the `## ` heading closest to the middle; no headings keeps it all in half 1
-fn rules_split(text: &str) -> usize {
-    let mid = text.len() / 2;
-    text.match_indices("\n## ")
-        .map(|(i, _)| i + 1)
-        .min_by_key(|i| i.abs_diff(mid))
-        .unwrap_or(text.len())
 }
 
 /// If vault is missing, agent requests the path of the vault or where to create new vault
@@ -234,27 +211,6 @@ mod tests {
         let out = missing_vault("No vault set up yet");
         assert!(out.starts_with("Engram boot context (part 1 of 4: index)"));
         assert!(out.contains("No vault set up yet. Ask the owner"));
-    }
-
-    #[test]
-    fn rule_halves_fit_and_cover_everything() {
-        let one = build_rules(1, None);
-        let two = build_rules(2, None);
-
-        let body = |part: &str, n: usize| {
-            part.strip_prefix(&format!("Engram rules (part {n} of 2)\n\n"))
-                .unwrap()
-                .to_string()
-        };
-        assert_eq!(body(&one, 1) + &body(&two, 2), RULES);
-        assert!(body(&two, 2).starts_with("## "));
-        for part in [&one, &two] {
-            assert!(part.len() <= BUDGET, "rules half is {} bytes", part.len());
-        }
-
-        let filled = build_rules(1, Some(Path::new("/my/vault")));
-        assert!(filled.contains("`/my/vault`"));
-        assert!(!filled.contains("{{VAULT_PATH}}"));
     }
 
     #[test]

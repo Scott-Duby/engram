@@ -17,7 +17,7 @@ Check the whole vault, or the folders the owner names. Read every note in scope.
    - Every top-level folder appears in `Agent/Vault Map.md`.
    - Folder names follow `Agent/Vault Settings.md` (numbered or not), and with tags as folders on, every tag in use has a current `Tags/<tag>.md`.
 2. **Frontmatter.**
-   - Every note has `status`, `project`, and `type`, with values from the allowed lists in `AGENTS.md` and `Agent/Vault Map.md`.
+   - Every note has `status`, `project`, and `type`, with values from the allowed lists in the librarian's rules and `Agent/Vault Map.md`.
    - Status matches the content: unchecked tasks mean `active`, all done means `completed`, notes in the archive are `archived`.
 3. **Links.**
    - Every `[[link]]` resolves to a note that exists.

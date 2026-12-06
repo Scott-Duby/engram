@@ -17,7 +17,7 @@ It does not replace your AI tool. It runs inside the agent tool you already have
 
 | Folder | What goes there |
 |---|---|
-| `brain/` | The rules (`AGENTS.md`) and the skills (`SKILL.md` format), shared by every tool |
+| `brain/` | The rules (`core.md` plus the specialist agents in `agents/`; `AGENTS.md` is generated from them) and the skills (`SKILL.md` format), shared by every tool |
 | `vault-template/` | The starter Obsidian vault: folders, indexes, daily note template |
 | `adapters/` | One installer per agent tool, placing `brain/` where that tool looks for it |
 | `crates/` | Rust: `cortex` (core library: vault, display, and settings logic), `synapse` (MCP server: the actions every agent tool can call), `brain-cli` (the installer, run as `brain`) |

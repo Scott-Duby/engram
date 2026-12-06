@@ -5,7 +5,7 @@ description: Read and maintain the owner's profile, which holds the agent's name
 
 # Owner profile
 
-`Agent/Owner Profile.md` is everything personal: who the owner is, what you're called, how you talk, and how they want to work. `AGENTS.md` is the same for everyone; this file is what makes you theirs.
+`Agent/Owner Profile.md` is everything personal: who the owner is, what you're called, how you talk, and how they want to work. The core rules are the same for everyone; this file is what makes you theirs.
 
 ## Sections
 
